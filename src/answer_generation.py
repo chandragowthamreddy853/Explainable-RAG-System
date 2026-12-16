@@ -1,7 +1,7 @@
 
-
 import re
-import requests
+import os
+from groq import Groq
 
 
 def generate_answer(question, context):
@@ -43,24 +43,26 @@ ANSWER:
 
     try:
 
-        response = requests.post(
-            "http://localhost:11434/api/generate",
-            json={
-                "model": "qwen2.5:3b",
-                "prompt": prompt,
-                "stream": False,
-                "options": {
-                    "temperature": 0
+        api_key = os.environ.get("GROQ_API_KEY")
+
+        if not api_key:
+            return "Answer generation error: GROQ_API_KEY is not configured."
+
+        client = Groq(api_key=api_key)
+
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
                 }
-            },
-            timeout=180
+            ],
+            temperature=0
         )
 
-        response.raise_for_status()
-
-        answer = response.json().get(
-            "response",
-            ""
+        answer = (
+            response.choices[0].message.content or ""
         ).strip()
 
         if not answer:
@@ -95,6 +97,6 @@ ANSWER:
 
         return answer
 
-    except requests.exceptions.RequestException as error:
+    except Exception as error:
 
         return f"Answer generation error: {error}"
