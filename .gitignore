@@ -1,8 +1,6 @@
-venv/
-.venv/
-env/
-__pycache__/
-*.pyc
-.env
 .streamlit/secrets.toml
-embeddings/
+firebase-service-account.json
+venv/
+__pycache__/
+.env
+*.pyc
