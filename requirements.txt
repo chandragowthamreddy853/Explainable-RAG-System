@@ -4,3 +4,4 @@ numpy
 sentence-transformers
 requests
 firebase-admin
+groq
